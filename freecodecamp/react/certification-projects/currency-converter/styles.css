@@ -1,0 +1,134 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:wght@400;700;900&family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --paper: #f8f7f3;
+  --green: #376047;
+  --ink: #282522;
+  --font-heading: "Fraunces", serif;
+  --font-body: "Montserrat", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-weight: 400;
+}
+
+.converter {
+  position: relative;
+  min-height: 100vh;
+  padding: 4.5vw;
+}
+
+.converter::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 10vw;
+  height: 30vh;
+  background-color: var(--green);
+}
+
+h1 {
+  position: relative;
+  margin: 0;
+  padding-left: 50px;
+  padding-bottom: 20px;
+  font-family: var(--font-heading);
+  font-weight: 900;
+  font-size: clamp(36px, 7vw, 120px);
+  line-height: 1;
+}
+
+h1::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 25px;
+  height: 100%;
+  background-color: var(--green);
+}
+
+h1::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50px;
+  right: 0;
+  height: 2px;
+  background-color: var(--green);
+}
+
+input,
+select,
+button {
+  font: inherit;
+}
+
+.converter-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 30px;
+  align-items: end;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.field label {
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  min-width: 0;
+  height: 70px;
+  padding: 0 20px;
+  background-color: transparent;
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  font-size: 28px;
+}
+
+.field input:focus,
+.field select:focus {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+
+.result {
+  margin-top: 45px;
+  padding: 35px;
+  border: 2px solid var(--green);
+}
+
+.result h2 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(28px, 5.5vw, 90px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.result-amount {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(48px, 13vw, 210px);
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--green);
+}
