@@ -32,7 +32,7 @@ body {
   top: 0;
   right: 0;
   width: 10vw;
-  height: 30vh;
+  height: 35vh;
   background-color: var(--green);
 }
 
@@ -62,7 +62,7 @@ h1::after {
   position: absolute;
   bottom: 0;
   left: 50px;
-  right: 0;
+  right: 13vw;
   height: 2px;
   background-color: var(--green);
 }
@@ -131,4 +131,39 @@ button {
   font-weight: 900;
   line-height: 1.1;
   color: var(--green);
+  padding-bottom: 20px;
+  border-bottom: 2px solid var(--green);
+}
+
+.subtitle {
+  font-family: var(--font-body);
+  font-size: clamp(20px, 3.5vw, 56px);
+  font-weight: 400;
+  margin-top: 20px;
+  margin-bottom: 40px;
+}
+
+select {
+  appearance: none;
+}
+
+.select-wrapper {
+  position: relative;
+}
+
+.select-wrapper::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-right: 4px solid var(--ink);
+  border-bottom: 4px solid var(--ink);
+  top: 50%;
+  right: 25px;
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+
+.select-wrapper select {
+  padding-right: 60px;
 }
