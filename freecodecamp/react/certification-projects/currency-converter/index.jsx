@@ -26,7 +26,7 @@ export function CurrencyConverter() {
   return (
     <div className='converter'>
       <h1>Currency Converter</h1>
-      <h2>{options} to {target} Conversion</h2>
+      <h2 className='subtitle'>{options} to {target} Conversion</h2>
       <div className='converter-form'>
         <div className='field'>
           <label htmlFor='amount'>Amount:  </label>  
@@ -39,21 +39,25 @@ export function CurrencyConverter() {
         </div>
         <div className='field'>
           <label>Start Currency:</label>
-          <select value={options} onChange={(e) => setOptions(e.target.value)}>
-            <option value='USD'>USD</option>
-            <option value='EUR'>EUR</option>
-            <option value='GBP'>GBP</option>
-            <option value='JPY'>JPY</option>
-          </select>
+          <div className='select-wrapper'>
+            <select value={options} onChange={(e) => setOptions(e.target.value)}>
+              <option value='USD'>USD</option>
+              <option value='EUR'>EUR</option>
+              <option value='GBP'>GBP</option>
+              <option value='JPY'>JPY</option>
+            </select>
+          </div>
         </div>
         <div className='field'>
           <label>Target Currency:</label>
-          <select value={target} onChange={(e) => setTarget(e.target.value)}>
-            <option value='USD'>USD</option>
-            <option value='EUR'>EUR</option>
-            <option value='GBP'>GBP</option>
-            <option value='JPY'>JPY</option>
-          </select>
+          <div className='select-wrapper'>
+            <select value={target} onChange={(e) => setTarget(e.target.value)}>
+              <option value='USD'>USD</option>
+              <option value='EUR'>EUR</option>
+              <option value='GBP'>GBP</option>
+              <option value='JPY'>JPY</option>
+            </select>
+          </div>
         </div>
       </div>
       <section className='result'>
