@@ -1,0 +1,384 @@
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@700;900&family=Montserrat:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap');
+
+:root {
+  --blue: #244acb;
+  --red: #df472e;
+  --paper: #f9f7ef;
+  --ink: #22221f;
+  --background: #e8e7e2;
+  --font-heading: "Bodoni Moda", serif;
+  --font-body: "Montserrat", sans-serif;
+  --font-symbol: "Space Grotesk", sans-serif;
+  --game-width: 480px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+#root {
+  width: min(100%, var(--game-width));
+  min-width: 0;
+}
+
+body {
+  margin: 0;
+  padding: 16px;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background-color: var(--background);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+
+.game-container {
+  position: relative;
+  container-type: inline-size;
+  width: 100%;
+  max-width: 480px;
+  padding: 28px;
+  background-color: var(--paper);
+  border: 1px solid var(--ink);
+  border-top: 8px solid var(--blue);
+}
+
+.game-container::before,
+.game-container::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+}
+
+.game-container::before {
+  left: 0;
+  background-color: var(--red);
+}
+
+.game-container::after {
+  right: 0;
+  background-color: var(--blue);
+}
+
+.game-header {
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 18px;
+}
+
+.game-author {
+  margin: 0;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.game-header h1 {
+  margin: 12px 0 0;
+  font-family: var(--font-heading);
+  font-size: clamp(30px, 14cqi, 60px);
+  font-weight: 900;
+  line-height: 1;
+  color: var(--blue);
+}
+
+.game-board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2px;
+  padding: 2px;
+  background-color: var(--ink);
+}
+
+.square {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  width: 100%;
+  aspect-ratio: 1;
+  border: none;
+  border-radius: 0;
+  background-color: var(--paper);
+  font-family: var(--font-symbol);
+  font-size: clamp(28px, 20cqi, 85px);
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.square:not(.X):not(.O):hover {
+  background-color: #e4e8fa;
+}
+
+.square:not(.X):not(.O):active {
+  background-color: #c7d2f8;
+}
+
+.square.X {
+  color: var(--blue);
+}
+
+.square.O {
+  color: var(--red);
+}
+
+.square:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: -5px;
+}
+
+.square.X.winning {
+  background-color: var(--blue);
+  color: var(--paper);
+}
+
+.square.O.winning {
+  background-color: var(--red);
+  color: var(--paper);
+}
+
+.game-status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 20px 0;
+}
+
+.game-status p {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.current-player {
+  display: grid;
+  place-items: center;
+  width: 45px;
+  aspect-ratio: 1;
+  background-color: var(--blue);
+  color: var(--paper);
+  font-family: var(--font-symbol);
+  font-size: 30px;
+  font-weight: 700;
+}
+.current-player.X {
+  background-color: var(--blue);
+}
+
+.current-player.O {
+  background-color: var(--red);
+}
+
+.current-player.draw {
+  background-color: var(--ink);
+  color: var(--paper);
+}
+
+.reset-button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin-top: 25px;
+  padding: 15px 20px;
+  border: none;
+  border-radius: 0;
+  background-color: var(--blue);
+  color: var(--paper);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: filter 150ms ease;
+}
+
+.reset-button::after {
+  content: "\21BB";
+  font-size: 24px;
+  line-height: 1;
+}
+
+.reset-button:hover {
+  filter: brightness(0.85);
+}
+
+.reset-button:active {
+  filter: brightness(0.7);
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 12px;
+  }
+
+  .game-container {
+    padding: 20px;
+    border-top-width: 6px;
+  }
+
+  .game-author {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+  }
+
+  .game-header {
+    padding-bottom: 14px;
+  }
+
+  .game-status {
+    margin: 16px 0;
+  }
+
+  .game-status p {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+  }
+
+  .current-player {
+    width: 38px;
+    font-size: 24px;
+  }
+
+  .reset-button {
+    margin-top: 20px;
+    padding: 12px 16px;
+    font-size: 11px;
+  }
+
+  .game-container::before,
+  .game-container::after {
+    width: 12px;
+    height: 12px;
+  }
+}
+
+@media (max-width: 375px) {
+  body {
+    padding: 10px;
+  }
+
+  .game-container {
+    padding: 14px;
+  }
+
+  .game-header h1 {
+    font-size: clamp(28px, 14cqi, 42px);
+  }
+
+  .game-status {
+    margin: 12px 0;
+  }
+
+  .game-status p {
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+
+  .current-player {
+    width: 34px;
+    font-size: 22px;
+  }
+
+  .reset-button {
+    margin-top: 16px;
+    letter-spacing: 1px;
+  }
+
+  .game-container::before,
+  .game-container::after {
+    width: 8px;
+    height: 8px;
+  }
+}
+
+@media (max-height: 800px) and (min-width: 481px) {
+  :root {
+    --game-width: 400px;
+  }
+
+  .game-container {
+    padding: 20px;
+  }
+
+  .game-header {
+    padding-bottom: 12px;
+  }
+
+  .game-status {
+    margin: 14px 0;
+  }
+
+  .current-player {
+    width: 36px;
+    font-size: 24px;
+  }
+
+  .reset-button {
+    margin-top: 16px;
+    padding: 10px 16px;
+  }
+}
+
+@media (max-height: 650px) and (min-width: 481px) {
+  :root {
+    --game-width: 320px;
+  }
+
+  .game-container {
+    padding: 16px;
+  }
+
+  .game-author {
+    font-size: 9px;
+  }
+
+  .game-header h1 {
+    margin-top: 8px;
+  }
+
+  .game-status {
+    margin: 10px 0;
+  }
+
+  .game-status p {
+    font-size: 10px;
+  }
+
+  .current-player {
+    width: 32px;
+    font-size: 22px;
+  }
+
+  .reset-button {
+    margin-top: 12px;
+    font-size: 11px;
+  }
+}
+
+.square.X.winning:focus-visible {
+  outline-color: var(--paper);
+}
+
+.square.O.winning:focus-visible {
+  outline-color: var(--paper)
+}
+
+.reset-button:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .square,
+  .reset-button {
+    transition: none;
+  }
+}
